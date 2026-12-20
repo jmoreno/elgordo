@@ -106,7 +106,8 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}a{
 </main>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Deshacer</button></div>
 <script>
-{
+/* función y no bloque { }: Safari 15 pierde variables en funciones declaradas dentro de un bloque */
+(function(){'use strict';
 const $=i=>document.getElementById(i),KEY='loteria-navidad-2026',DRAW=new Date('2026-12-22T09:00:00+01:00'),PED=1794;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always',minimumFractionDigits:Math.abs(n%1)>.004?2:0,maximumFractionDigits:2}).format(n);
@@ -201,7 +202,7 @@ document.querySelectorAll('[data-r]').forEach(e=>e.addEventListener('change',()=
   e.removeAttribute('aria-invalid');msg($('re'),'');const m=S.manual;
   if(i===undefined)m[k]=n;else m[k]=[...m[k].filter(x=>x!==was),n].filter(Boolean);
   if(n)m.pedrea=m.pedrea.filter(x=>x!==n);touch();e.value=i===undefined?R[k]:R[k][i]||''}));
-$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set([...$('p-txt').value.matchAll(/(^|[^\d.,])(\d{5})(?!\d|[.,]\d)/g)].map(m=>m[2]))].filter(x=>!maj.has(x));
+$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set([...$('p-txt').value.matchAll(/(^|[^\d.])(\d{5})(?!\d|\.\d|,\d{1,2}(?!\d))/g)].map(m=>m[2]))].filter(x=>!maj.has(x));
   if(!f.length)return msg($('pm'),'No he encontrado números nuevos de cinco cifras en el texto.');
   const all=[...new Set([...R.pedrea,...f])];
   if(all.length>PED)return msg($('pm'),'Saldrían '+all.length.toLocaleString('es-ES',{useGrouping:'always'})+' números y la pedrea tiene 1.794. Anota antes los 13 premios mayores y pega una lista que no incluya centenas ni terminaciones.');
@@ -249,7 +250,7 @@ async function pullLive(){try{
 async function pull(){if(await pullLive()){render();return}try{const r=await fetch('resultados.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const c=clean(j);meta=j;if(j.estado==='final'&&!(c.p1&&c.p2&&c.p3&&c.p4.length===2&&c.p5.length===8&&c.pedrea.length===PED))meta={...j,estado:'parcial'};shared=c;render()}catch{}}
 addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>DRAW-36e5)pull()});
 load();render();pull();setInterval(()=>{if(!document.hidden)Date.now()>DRAW-36e5&&(live||meta.estado!=='final')?pull():render()},12e4);
-}
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-save]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:[...new Set([...Object.keys(t),'f-id','f-num','f-amt','f-who','f-note'])].filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
