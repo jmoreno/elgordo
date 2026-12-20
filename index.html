@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d090e);--ink:light-dark(#2a0d14,#fbeaea);--soft:light-dark(#6f4a52,#d3aab1);--red:#a90f2c;--link:light-dark(#a90f2c,#ff9aa8);--rose:light-dark(#fbe9ea,#32121a);--panel:light-dark(#fff,#2a1017);--line:light-dark(#dcb9be,#64303b);--gold:#f4b92f;--win:light-dark(#ffe9a8,#5a3d05)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* sin light-dark(): Safari 15 no lo entiende */
+:root{color-scheme:light;--bg:#fff;--ink:#2a0d14;--soft:#6f4a52;--red:#a90f2c;--link:#a90f2c;--rose:#fbe9ea;--panel:#fff;--line:#dcb9be;--gold:#f4b92f;--win:#ffe9a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d090e;--ink:#fbeaea;--soft:#d3aab1;--link:#ff9aa8;--rose:#32121a;--panel:#2a1017;--line:#64303b;--win:#5a3d05}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d090e;--ink:#fbeaea;--soft:#d3aab1;--link:#ff9aa8;--rose:#32121a;--panel:#2a1017;--line:#64303b;--win:#5a3d05}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
@@ -199,7 +201,7 @@ document.querySelectorAll('[data-r]').forEach(e=>e.addEventListener('change',()=
   e.removeAttribute('aria-invalid');msg($('re'),'');const m=S.manual;
   if(i===undefined)m[k]=n;else m[k]=[...m[k].filter(x=>x!==was),n].filter(Boolean);
   if(n)m.pedrea=m.pedrea.filter(x=>x!==n);touch();e.value=i===undefined?R[k]:R[k][i]||''}));
-$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set($('p-txt').value.match(/(?<![\d.,])\d{5}(?![\d]|[.,]\d)/g)||[])].filter(x=>!maj.has(x));
+$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set([...$('p-txt').value.matchAll(/(^|[^\d.,])(\d{5})(?!\d|[.,]\d)/g)].map(m=>m[2]))].filter(x=>!maj.has(x));
   if(!f.length)return msg($('pm'),'No he encontrado números nuevos de cinco cifras en el texto.');
   const all=[...new Set([...R.pedrea,...f])];
   if(all.length>PED)return msg($('pm'),'Saldrían '+all.length.toLocaleString('es-ES',{useGrouping:'always'})+' números y la pedrea tiene 1.794. Anota antes los 13 premios mayores y pega una lista que no incluya centenas ni terminaciones.');
