@@ -75,14 +75,14 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}a{
 <ul id="list"></ul><div id="empty"><h3>Aún no hay números guardados</h3><p>Añade el primero arriba. Se queda guardado en este navegador y nadie más lo ve.</p></div>
 <div class="row" id="shr"><button id="cpsum">Copiar resumen para enviar</button></div></div></section>
 <style>
-.res{background:var(--rose)}.res #pbox{display:grid;gap:14px}.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.small{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
+.res{background:var(--rose)}.imp{display:block;font:400 15px/1.4 Figtree,system-ui,sans-serif;color:var(--soft)}.big label:first-child .imp{font-size:18px;font-weight:600;color:var(--ink)}.res #pbox{display:grid;gap:14px}.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.small{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
 .res input{font:400 22px/1 "Abril Fatface",Georgia,serif;letter-spacing:.04em}.big label:first-child{grid-column:1/-1}.big label:first-child input{font-size:44px;min-height:76px;background:var(--gold);color:#2a0d14;border:0}
 .res input:disabled{opacity:1;-webkit-text-fill-color:currentColor}.res input[aria-invalid=true]{outline:3px solid var(--red)}
 @media(max-width:600px){.small{grid-template-columns:1fr 1fr}.big{grid-template-columns:1fr 1fr}}
 </style>
 <section class="band res" id="resultados"><div class="in"><h2>Resultados del sorteo</h2><p id="rs"></p>
 <div class="big" id="r1"></div><div class="small" id="r2"></div><p id="re" role="alert" hidden></p>
-<h3>Pedrea</h3><p id="ps"></p>
+<h3>Pedrea<span class="imp">100 € al décimo</span></h3><p id="ps"></p>
 <div id="pbox"><label for="p-txt">Pegar números de la pedrea<textarea id="p-txt" rows="4" placeholder="Copia la lista de la pedrea de un periódico o de la web oficial y pégala aquí, entera o por partes"></textarea></label>
 <div class="row"><button class="main" id="padd">Añadir a la pedrea</button><button id="pclr">Borrar los resultados escritos</button></div></div>
 <p id="pm" role="status"></p>
@@ -169,9 +169,9 @@ function render(){
 
 const msg=(e,t)=>{e.textContent=t;e.hidden=!t};
 $('balls').innerHTML=[[110,235],[150,225],[192,236],[236,226],[282,232],[95,196],[134,186],[176,196],[220,188],[262,194],[306,190],[114,154],[158,156],[200,150],[244,152],[288,156]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="23" fill="url(#b)"/>`).join('');
-const fld=(k,t)=>`<label>${t}<input data-r="${k}" data-save id="r-${k.replace('.','-')}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="–"></label>`;
-$('r1').innerHTML=fld('p1','El Gordo')+fld('p2','Segundo premio')+fld('p3','Tercer premio');
-$('r2').innerHTML=[0,1].map(i=>fld('p4.'+i,'Cuarto premio')).join('')+[0,1,2,3,4,5,6,7].map(i=>fld('p5.'+i,'Quinto premio')).join('');
+const fld=(k,t,v)=>`<label><span>${t}<span class="imp">${eur(v)} al décimo</span></span><input data-r="${k}" data-save id="r-${k.replace('.','-')}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="–"></label>`;
+$('r1').innerHTML=fld('p1','El Gordo',4e5)+fld('p2','Segundo premio',125e3)+fld('p3','Tercer premio',5e4);
+$('r2').innerHTML=[0,1].map(i=>fld('p4.'+i,'Cuarto premio',2e4)).join('')+[0,1,2,3,4,5,6,7].map(i=>fld('p5.'+i,'Quinto premio',6e3)).join('');
 $('pt').innerHTML=[['El Gordo',4e5],['Segundo premio',125e3],['Tercer premio',5e4],['Cuartos premios (2)',2e4],['Quintos premios (8)',6e3],['Pedrea (1.794)',100],['Anterior y posterior al Gordo',2000],['Anterior y posterior al segundo',1250],['Anterior y posterior al tercero',960],['Centenas del primero al cuarto',100],['Dos últimas cifras del primero, segundo o tercero',100],['Reintegro: última cifra del Gordo',20]].map(([t,v])=>`<tr><td>${t}<td>${eur(v)}<td>${eur(v/20)}`).join('');
 
 $('qf').addEventListener('submit',e=>{e.preventDefault();const n=num($('q-num').value),a=amt($('q-amt').value),o=$('qr');o.hidden=false;
