@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Lotería de Navidad 2026</title>
+<meta name="claude:search" content="Comprobador de la Lotería de Navidad 2026, en español. Cada persona guarda en su navegador los números que juega, el importe y con quién los comparte, y ve cuánto le toca, en bruto y neto. Permite exportar e importar una copia de los datos. Página roja y dorada con un bombo de bolas y décimos. También: comprobar décimo, pedrea, el Gordo, lista de participaciones.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d090e);--ink:light-dark(#2a0d14,#fbeaea);--soft:light-dark(#6f4a52,#d3aab1);--red:#a90f2c;--link:light-dark(#a90f2c,#ff9aa8);--rose:light-dark(#fbe9ea,#32121a);--panel:light-dark(#fff,#2a1017);--line:light-dark(#dcb9be,#64303b);--gold:#f4b92f;--win:light-dark(#ffe9a8,#5a3d05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,36px)}h3{margin:0;font-size:18px}p{margin:0;max-width:66ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto;display:grid;gap:20px}.in>*{min-width:0}
+button,input,textarea,select,.btn{font:inherit;min-height:44px;border-radius:8px}
+button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.main{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.5;cursor:default}
+input,textarea,select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#sim{position:sticky;top:0;z-index:5;background:var(--gold);color:#2a0d14;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:600}
+#sim button{background:#2a0d14;color:#fff;border:0}
+.hero{background:var(--red);color:#fff;overflow:hidden}.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:center;gap:32px}
+.hero .txt{display:grid;gap:18px}.hero svg{width:100%;display:block;margin-bottom:calc(-1*clamp(28px,4vw,56px))}
+#qf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end;max-width:560px}
+#qf input{background:#fff;color:#2a0d14;border:0;min-height:52px;font-size:20px}#qf button{background:var(--gold);color:#2a0d14;border:0;min-height:52px}
+#qr{background:#7f0a20;border-radius:8px;padding:12px 16px;max-width:560px}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr;gap:12px}.hero svg{max-width:270px;margin-inline:auto}}
+@media(max-width:420px){#qf{grid-template-columns:1fr 1fr}#qf button{grid-column:1/-1}}
+</style>
+<div id="sim" hidden><span>Simulación: estos resultados son inventados.</span><button id="simoff">Terminar simulación</button></div>
+<header class="band hero"><div class="in"><div class="txt">
+<h1>Lotería de Navidad 2026</h1><p id="state" role="status">El sorteo es el martes 22 de diciembre a las 9:00.</p>
+<form id="qf"><label for="q-num">Número<input id="q-num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="00000"></label><label for="q-amt">Euros jugados<input id="q-amt" inputmode="decimal" autocomplete="off" value="20"></label><button>Comprobar</button></form>
+<div id="qr" role="status" hidden></div></div>
+<svg viewBox="0 0 400 330" role="img" aria-label="Bombo dorado lleno de bolas de madera">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d48a12"/></linearGradient><radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#d39a55"/></radialGradient><clipPath id="c"><circle cx="200" cy="145" r="118"/></clipPath></defs>
+<ellipse cx="200" cy="326" rx="190" ry="22" fill="#7f0a20"/>
+<path d="M62 145 40 320h34l22-175zM338 145l22 175h-34l-22-175z" fill="url(#g)"/><path d="M40 300h320v22H40z" fill="#b87410"/>
+<circle cx="200" cy="145" r="122" fill="#7f0a20"/><g clip-path="url(#c)" id="balls"></g>
+<g fill="none" stroke="url(#g)" stroke-width="5"><circle cx="200" cy="145" r="122" stroke-width="9"/><ellipse cx="200" cy="145" rx="82" ry="121"/><ellipse cx="200" cy="145" rx="36" ry="121"/><path d="M86 103q114 34 228 0M78 145h244M86 187q114 34 228 0"/></g>
+<rect x="46" y="132" width="36" height="26" rx="6" fill="#ffe08a"/><rect x="318" y="132" width="36" height="26" rx="6" fill="#b87410"/>
+<path d="M352 145h26v46" fill="none" stroke="#d48a12" stroke-width="9" stroke-linecap="round"/><circle cx="378" cy="196" r="12" fill="#2a0d14"/>
+<g font-family="Abril Fatface,Georgia,serif" font-size="22" text-anchor="middle" fill="#4a1d0c"><circle cx="158" cy="288" r="29" fill="url(#b)"/><text x="158" y="296">22</text><circle cx="224" cy="292" r="27" fill="url(#b)"/><text x="224" y="300">dic</text></g>
+</svg></div></header>
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px solid var(--red)}.sum div{padding:12px 10px 12px 0}.sum div+div{padding-left:14px;border-left:1px solid var(--line)}.sum div{display:flex;flex-direction:column;justify-content:space-between}.sum .num{font-size:clamp(21px,4.6vw,40px)}
+#f{background:var(--rose);border-radius:12px;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}#f>.w{grid-column:1/-1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding:0;margin:0;list-style:none}
+.t{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;grid-template-columns:86px minmax(0,1fr);overflow:hidden}
+.t .stub{background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;padding:10px 6px;border-right:3px dashed var(--panel);font-size:14px}.t .stub b{font-size:19px}
+.t .body{padding:12px 14px;display:grid;gap:6px;align-content:start}.t .num{font-size:42px;letter-spacing:.06em}.t .who{overflow-wrap:anywhere}
+.t ul{margin:0;padding-left:18px;font-size:15px}.t .st{font-weight:700}.t.win .st{background:var(--win);border-radius:6px;padding:6px 10px}.t .row button{min-height:44px;padding:4px 12px;font-size:15px}
+#empty{border:2px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center}#empty p{margin:6px auto 0}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:720px){#f{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
+</style>
+<main>
+<section class="band" id="numeros"><div class="in"><h2>Mis números</h2>
+<p id="warn" hidden role="alert">Este navegador no deja guardar datos. Copia tus números desde «Copia de seguridad» antes de cerrar.</p>
+<div class="sum"><div>Jugado<span class="num" id="s1"></span></div><div>Premio bruto<span class="num" id="s2"></span></div><div>Neto tras impuestos<span class="num" id="s3"></span></div></div>
+<form id="f" autocomplete="off"><h3 class="w" id="ft">Añadir un número</h3><input type="hidden" id="f-id">
+<label for="f-num">Número<input id="f-num" inputmode="numeric" maxlength="5" placeholder="00000"></label>
+<label for="f-amt">Euros que juegas<input id="f-amt" inputmode="decimal" list="amts" value="20"><datalist id="amts"><option>2,50<option>5<option>10<option>20<option>40</datalist></label>
+<label for="f-who">Quién juega<input id="f-who" maxlength="60" placeholder="Opcional"></label>
+<label for="f-note">Origen o notas<input id="f-note" maxlength="120" placeholder="Trabajo, peña, bar…"></label>
+<p class="w soft">Un décimo son 20 €. En una participación pon solo lo que se juega, sin el donativo. Si compartes un décimo, pon tu parte.</p>
+<p class="w" id="fe" role="alert" hidden></p>
+<div class="w row"><button class="main" id="fs">Guardar número</button><button type="button" id="fc" hidden>Cancelar</button></div></form>
+<div class="tools" id="tools"><label for="v-q">Buscar<input id="v-q" type="search" placeholder="Número, persona u origen"></label><label for="v-who">Persona<select id="v-who"></select></label><label for="v-sort">Ordenar por<select id="v-sort"><option value="new">Más reciente<option value="num">Número<option value="amt">Importe<option value="win">Premio</select></label></div>
+<ul id="list"></ul><div id="empty"><h3>Aún no hay números guardados</h3><p>Añade el primero arriba. Se queda guardado en este navegador y nadie más lo ve.</p></div>
+<div class="row" id="shr"><button id="cpsum">Copiar resumen para enviar</button></div></div></section>
+<style>
+.res{background:var(--rose)}.res #pbox{display:grid;gap:14px}.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.small{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
+.res input{font:400 22px/1 "Abril Fatface",Georgia,serif;letter-spacing:.04em}.big label:first-child{grid-column:1/-1}.big label:first-child input{font-size:44px;min-height:76px;background:var(--gold);color:#2a0d14;border:0}
+.res input:disabled{opacity:1;-webkit-text-fill-color:currentColor}.res input[aria-invalid=true]{outline:3px solid var(--red)}
+@media(max-width:600px){.small{grid-template-columns:1fr 1fr}.big{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band res" id="resultados"><div class="in"><h2>Resultados del sorteo</h2><p id="rs"></p>
+<div class="big" id="r1"></div><div class="small" id="r2"></div><p id="re" role="alert" hidden></p>
+<h3>Pedrea</h3><p id="ps"></p>
+<div id="pbox"><label for="p-txt">Pegar números de la pedrea<textarea id="p-txt" rows="4" placeholder="Copia la lista de la pedrea de un periódico o de la web oficial y pégala aquí, entera o por partes"></textarea></label>
+<div class="row"><button class="main" id="padd">Añadir a la pedrea</button><button id="pclr">Borrar los resultados escritos</button></div></div>
+<p id="pm" role="status"></p>
+<div class="row"><a class="btn" href="https://www.loteriasyapuestas.es/" target="_blank" rel="noopener">Web oficial de Loterías</a><button id="simon">Probar con un sorteo simulado</button></div></div></section>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.two>div{display:grid;gap:12px;align-content:start}@media(max-width:720px){.two{grid-template-columns:1fr}}</style>
+<section class="band" id="copia"><div class="in"><h2>Copia de seguridad</h2><p>Los números viven solo en este navegador. Si borras su memoria o cambias de móvil se pierden, así que guarda una copia fuera. <strong id="bk"></strong></p>
+<div class="two"><div><h3>Exportar</h3><p class="soft">Copia el texto y guárdalo en una nota o envíatelo por mensaje.</p><div class="row"><button class="main" id="xcp">Copiar mis datos</button><button id="xdl" hidden>Descargar archivo</button></div><label for="x-out" id="xol" hidden>Tus datos<textarea id="x-out" rows="5" readonly></textarea></label><p id="xm" role="status"></p></div>
+<div><h3>Importar</h3><label for="i-txt">Pega aquí tu copia<textarea id="i-txt" rows="4"></textarea></label><label for="i-file">O elige el archivo<input id="i-file" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="row"><button class="main" id="imrg">Añadir a lo que tengo</button><button id="irep">Sustituir todo</button></div><p id="im" role="status"></p></div></div></div></section>
+<style>table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid #ffffff40}td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}.pr{background:var(--red);color:#fff}.pr a{color:#fff}@media(max-width:600px){table{font-size:14px}}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:440px;background:#2a0d14;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}#toast button{background:var(--gold);color:#2a0d14;border:0}</style>
+<section class="band pr"><div class="in"><h2>Qué paga cada premio</h2><table><thead><tr><th>Premio<th>Por décimo<th>Por euro</thead><tbody id="pt"></tbody></table>
+<p>Los premios de un mismo número se suman. El número que da origen a una centena, una terminación o el reintegro no cobra ese premio derivado.</p>
+<p>El neto descuenta el 20 % de lo que pase de 40.000 € por décimo, repartido según la parte que juegas.</p>
+<p>Página no oficial y orientativa. Antes de cobrar o tirar un décimo, compruébalo en la web de Loterías y Apuestas del Estado.</p></div></section>
+</main>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Deshacer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='loteria-navidad-2026',DRAW=new Date('2026-12-22T09:00:00+01:00'),PED=1794;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always',minimumFractionDigits:Math.abs(n%1)>.004?2:0,maximumFractionDigits:2}).format(n);
+const amt=s=>{s=String(s).trim().replace(/\s|€/g,'').replace(',','.');return /^\d{1,6}(\.\d{1,2})?$/.test(s)&&+s>0?+s:null};
+const num=s=>{s=String(s).trim();return /^\d{1,5}$/.test(s)?s.padStart(5,'0'):null};
+const is5=s=>/^\d{5}$/.test(s);
+const plural=(n,a,b)=>n.toLocaleString('es-ES',{useGrouping:'always'})+' '+(n===1?a:b);
+const blank=()=>({p1:'',p2:'',p3:'',p4:[],p5:[],pedrea:[]});
+const clean=r=>{const l=(a,n)=>[...new Set((Array.isArray(a)?a:[]).filter(is5))].slice(0,n),o=k=>is5(r?.[k])?r[k]:'';return{p1:o('p1'),p2:o('p2'),p3:o('p3'),p4:l(r?.p4,2),p5:l(r?.p5,8),pedrea:l(r?.pedrea,PED)}};
+
+/* premios: importes por décimo de 20 € */
+function prizes(n,R,set){
+  const o=[],add=(t,v)=>o.push([t,v]),near=(p,d)=>String((+p+d+100000)%100000).padStart(5,'0');
+  if(n===R.p1)add('El Gordo',400000);if(n===R.p2)add('Segundo premio',125000);if(n===R.p3)add('Tercer premio',50000);
+  if(R.p4.includes(n))add('Cuarto premio',20000);if(R.p5.includes(n))add('Quinto premio',6000);if(set.has(n))add('Pedrea',100);
+  [[R.p1,'al Gordo',2000],[R.p2,'al segundo',1250],[R.p3,'al tercero',960]].forEach(([p,t,v])=>{if(p&&(n===near(p,1)||n===near(p,-1)))add('Aproximación '+t,v)});
+  [[R.p1,'del Gordo'],[R.p2,'del segundo'],[R.p3,'del tercero'],...R.p4.map(p=>[p,'de un cuarto'])].forEach(([p,t])=>{if(p&&p!==n&&p.slice(0,3)===n.slice(0,3))add('Centena '+t,100)});
+  [[R.p1,'del Gordo'],[R.p2,'del segundo'],[R.p3,'del tercero']].forEach(([p,t])=>{if(p&&p!==n&&p.slice(3)===n.slice(3))add('Dos últimas cifras '+t,100)});
+  if(R.p1&&R.p1!==n&&R.p1[4]===n[4])add('Reintegro',20);
+  return o}
+function calc(n,a,R,set){const p=prizes(n,R,set),g=p.reduce((s,x)=>s+x[1],0),net=g-Math.max(0,g-40000)*.2;return{p:p.map(([t,v])=>[t,v*a/20]),g:g*a/20,net:net*a/20}}
+window.lotCalc=(n,a,R)=>calc(n,a,R,new Set(R.pedrea));
+
+let S={v:1,tickets:[],manual:blank(),dirty:false,backup:''},shared=blank(),meta={},sim=null,R,set,full,some;
+const okT=t=>{const n=num(t?.num),a=amt(t?.amt);return n&&a?{id:String(t.id||Math.random().toString(36).slice(2)).slice(0,40),num:n,amt:a,who:String(t.who||'').slice(0,60),note:String(t.note||'').slice(0,120),at:+t.at||0}:null};
+const read=raw=>{const o=JSON.parse(raw);if(!o||!Array.isArray(o.tickets))throw 0;return{v:1,tickets:o.tickets.map(okT).filter(Boolean),manual:clean(o.manual),dirty:!!o.dirty,backup:String(o.backup||'')}};
+const load=()=>{try{const x=localStorage.getItem(KEY);if(x)S=read(x)}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('warn').hidden=true}catch{$('warn').hidden=false}};
+const touch=()=>{S.dirty=true;save();render()};
+
+function results(){
+  const m=S.manual,u=(a,b,n)=>[...new Set([...a,...b])].slice(0,n);
+  R=sim||(meta.estado==='final'?shared:{p1:shared.p1||m.p1,p2:shared.p2||m.p2,p3:shared.p3||m.p3,p4:u(shared.p4,m.p4,2),p5:u(shared.p5,m.p5,8),pedrea:u(shared.pedrea,m.pedrea,PED)});
+  const maj=[R.p1,R.p2,R.p3,...R.p4,...R.p5].filter(Boolean);
+  set=new Set(R.pedrea);some=maj.length+set.size>0;full=maj.length===13&&set.size===PED;return maj.length}
+const status=c=>c.g>0?'Premio: '+eur(c.g):full?'Sin premio':some?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
+const netT=c=>c.net<c.g?'<div>Neto tras impuestos: '+eur(c.net)+'</div>':'';
+const pl=c=>c.p.length?'<ul>'+c.p.map(([t,v])=>`<li>${t}: ${eur(v)}</li>`).join('')+'</ul>':'';
+
+function view(){
+  const q=$('v-q').value.trim().toLowerCase(),w=$('v-who').value,s=$('v-sort').value;
+  const a=S.tickets.map(t=>({...t,c:calc(t.num,t.amt,R,set)})).filter(t=>(!w||t.who===w)&&(!q||(t.num+' '+t.who+' '+t.note).toLowerCase().includes(q)));
+  return a.sort(s==='num'?(x,y)=>x.num.localeCompare(y.num):s==='amt'?(x,y)=>y.amt-x.amt:s==='win'?(x,y)=>y.c.g-x.c.g:(x,y)=>y.at-x.at)}
+function render(){
+  const majors=results(),who=$('v-who'),cur=who.value,ws=[...new Set(S.tickets.map(t=>t.who).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  who.innerHTML='<option value="">Todas</option>'+ws.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');who.value=ws.includes(cur)?cur:'';
+  const a=view(),n=S.tickets.length,sum=k=>a.reduce((s,t)=>s+k(t),0);
+  $('s1').textContent=eur(sum(t=>t.amt));$('s2').textContent=some?eur(sum(t=>t.c.g)):'–';$('s3').textContent=some?eur(sum(t=>t.c.net)):'–';
+  $('empty').hidden=n>0;$('tools').hidden=n<2;$('shr').hidden=!n;
+  $('list').innerHTML=a.map(t=>`<li class="t ${t.c.g?'win':''}"><div class="stub"><b>${eur(t.amt)}</b>jugados</div><div class="body"><div class="num">${t.num}</div>${t.who||t.note?`<div class="who soft">${esc([t.who,t.note].filter(Boolean).join(' · '))}</div>`:''}<div class="st">${status(t.c)}</div>${netT(t.c)}${pl(t.c)}<div class="row"><button data-e="${esc(t.id)}" aria-label="Editar ${t.num}">Editar</button><button data-d="${esc(t.id)}" aria-label="Borrar ${t.num}">Borrar</button></div></div></li>`).join('')||(n?'<li>Ningún número coincide con la búsqueda.</li>':'');
+  const lock=!!sim||meta.estado==='final';
+  document.querySelectorAll('[data-r]').forEach(e=>{const[k,i]=e.dataset.r.split('.'),sh=sim||shared,v=i===undefined?R[k]:R[k][i]||'';if(e!==document.activeElement){e.value=v;e.removeAttribute('aria-invalid')}e.disabled=lock||!!(i===undefined?sh[k]:sh[k][i])});
+  $('pbox').hidden=lock||shared.pedrea.length===PED;$('simon').hidden=!!sim;$('sim').hidden=!sim;
+  $('rs').textContent=sim?'Estás viendo un sorteo inventado para probar la página.':meta.estado==='final'?'Resultados completos cargados en la página'+(meta.fuente?' (fuente: '+meta.fuente+')':'')+'.':live&&meta.hora?'Se actualizan solos. Última novedad a las '+meta.hora+': '+plural(majors,'premio mayor','premios mayores')+' de 13. Fuente: '+meta.fuente+'.':live&&!majors?'Los resultados se cargarán solos durante el sorteo. Si la fuente falla, puedes escribirlos aquí.':majors?plural(majors,'premio mayor anotado','premios mayores anotados')+' de 13.':'Cuando salgan los premios, escríbelos aquí y tus números se comprueban solos. Lo que escribas se guarda en este navegador.';
+  $('ps').textContent=set.size===PED?'Pedrea completa: 1.794 números.':set.size?plural(set.size,'número cargado','números cargados')+' de 1.794.':'Todavía no hay números de la pedrea.';
+  const d=DRAW-Date.now(),days=Math.floor(d/864e5),h=Math.floor(d/36e5);
+  $('state').textContent=sim?'Simulación en marcha.':full?'Resultados completos. Comprueba tus números.':d>0?'El sorteo es el martes 22 de diciembre a las 9:00. '+(days>0?(days===1?'Falta ':'Faltan ')+plural(days,'día','días')+' y '+plural(h%24,'hora','horas')+'.':h>0?(h===1?'Falta ':'Faltan ')+plural(h,'hora','horas')+'.':'Falta menos de una hora.'):some?'Resultados parciales. Aún faltan premios por cargar.':live?'El sorteo ya ha empezado. Esperando los primeros resultados.':'El sorteo ya ha empezado. Aún no hay resultados cargados en esta página.';
+  $('bk').textContent=!n?'':!S.backup?'Aún no has hecho ninguna copia.':S.dirty?'Hay cambios desde tu última copia del '+S.backup+'.':'Copia al día, del '+S.backup+'.'}
+
+const msg=(e,t)=>{e.textContent=t;e.hidden=!t};
+$('balls').innerHTML=[[110,235],[150,225],[192,236],[236,226],[282,232],[95,196],[134,186],[176,196],[220,188],[262,194],[306,190],[114,154],[158,156],[200,150],[244,152],[288,156]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="23" fill="url(#b)"/>`).join('');
+const fld=(k,t)=>`<label>${t}<input data-r="${k}" data-save id="r-${k.replace('.','-')}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="–"></label>`;
+$('r1').innerHTML=fld('p1','El Gordo')+fld('p2','Segundo premio')+fld('p3','Tercer premio');
+$('r2').innerHTML=[0,1].map(i=>fld('p4.'+i,'Cuarto premio')).join('')+[0,1,2,3,4,5,6,7].map(i=>fld('p5.'+i,'Quinto premio')).join('');
+$('pt').innerHTML=[['El Gordo',4e5],['Segundo premio',125e3],['Tercer premio',5e4],['Cuartos premios (2)',2e4],['Quintos premios (8)',6e3],['Pedrea (1.794)',100],['Anterior y posterior al Gordo',2000],['Anterior y posterior al segundo',1250],['Anterior y posterior al tercero',960],['Centenas del primero al cuarto',100],['Dos últimas cifras del primero, segundo o tercero',100],['Reintegro: última cifra del Gordo',20]].map(([t,v])=>`<tr><td>${t}<td>${eur(v)}<td>${eur(v/20)}`).join('');
+
+$('qf').addEventListener('submit',e=>{e.preventDefault();const n=num($('q-num').value),a=amt($('q-amt').value),o=$('qr');o.hidden=false;
+  if(!n||!a){o.textContent=!n?'Escribe un número de hasta cinco cifras.':'Escribe un importe válido, por ejemplo 20 o 2,50.';return}
+  const c=calc(n,a,R,set);o.innerHTML=`<strong>${n}</strong> con ${eur(a)}. ${status(c)}.${netT(c)}${pl(c)}`});
+const reset=()=>{['f-id','f-num','f-who','f-note'].forEach(i=>$(i).value='');$('f-amt').value='20';msg($('fe'),'');mode()};
+const mode=()=>{const on=!!$('f-id').value;$('ft').textContent=on?'Editar número':'Añadir un número';$('fs').textContent=on?'Guardar cambios':'Guardar número';$('fc').hidden=!on};
+$('f-id').addEventListener('change',mode);$('fc').addEventListener('click',reset);
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=num($('f-num').value),a=amt($('f-amt').value);
+  if(!n||!a){msg($('fe'),!n?'Escribe un número de hasta cinco cifras.':'Escribe un importe válido, por ejemplo 20 o 2,50.');$(n?'f-amt':'f-num').focus();return}
+  const id=$('f-id').value,old=S.tickets.find(t=>t.id===id),t={id:old?id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),num:n,amt:a,who:$('f-who').value.trim(),note:$('f-note').value.trim(),at:old?old.at:Date.now()};
+  S.tickets=old?S.tickets.map(x=>x.id===id?t:x):[...S.tickets,t];const w=t.who;reset();$('f-who').value=old?'':w;touch();toast(old?'Cambios guardados.':n+' guardado.');if(!old)$('f-num').focus()});
+let undo=null,tm;const toast=(t,u)=>{clearTimeout(tm);$('tt').textContent=t;$('tu').hidden=!u;undo=u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?8000:2500)};
+$('tu').addEventListener('click',()=>{undo?.();undo=null;$('toast').hidden=true});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=S.tickets.find(x=>x.id===(b.dataset.e||b.dataset.d));if(!t)return;
+  if(b.dataset.e){$('f-id').value=t.id;$('f-num').value=t.num;$('f-amt').value=String(t.amt).replace('.',',');$('f-who').value=t.who;$('f-note').value=t.note;mode();$('f').scrollIntoView({block:'center'});$('f-num').focus({preventScroll:true})}
+  else{S.tickets=S.tickets.filter(x=>x!==t);if($('f-id').value===t.id)reset();touch();toast(t.num+' borrado.',()=>{S.tickets.push(t);touch()})}});
+['v-q','v-who','v-sort'].forEach(i=>$(i).addEventListener('input',render));
+
+document.querySelectorAll('[data-r]').forEach(e=>e.addEventListener('change',()=>{
+  const[k,i]=e.dataset.r.split('.'),v=e.value.trim(),n=v?num(v):'',bad=t=>{e.setAttribute('aria-invalid','true');msg($('re'),t)};
+  const was=i===undefined?R[k]:R[k][i]||'',maj=[R.p1,R.p2,R.p3,...R.p4,...R.p5].filter(Boolean);
+  if(n===null)return bad('Los premios son números de hasta cinco cifras.');
+  if(n&&n!==was&&maj.includes(n))return bad(n+' ya está anotado en otro premio.');
+  e.removeAttribute('aria-invalid');msg($('re'),'');const m=S.manual;
+  if(i===undefined)m[k]=n;else m[k]=[...m[k].filter(x=>x!==was),n].filter(Boolean);
+  if(n)m.pedrea=m.pedrea.filter(x=>x!==n);touch();e.value=i===undefined?R[k]:R[k][i]||''}));
+$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set($('p-txt').value.match(/(?<![\d.,])\d{5}(?![\d]|[.,]\d)/g)||[])].filter(x=>!maj.has(x));
+  if(!f.length)return msg($('pm'),'No he encontrado números nuevos de cinco cifras en el texto.');
+  const all=[...new Set([...R.pedrea,...f])];
+  if(all.length>PED)return msg($('pm'),'Saldrían '+all.length.toLocaleString('es-ES',{useGrouping:'always'})+' números y la pedrea tiene 1.794. Anota antes los 13 premios mayores y pega una lista que no incluya centenas ni terminaciones.');
+  const d=all.length-R.pedrea.length;S.manual.pedrea=[...new Set([...S.manual.pedrea,...f])];$('p-txt').value='';touch();msg($('pm'),plural(d,'número añadido','números añadidos')+'.')});
+$('pclr').addEventListener('click',()=>{const old=S.manual;S.manual=blank();touch();msg($('pm'),'');toast('Resultados borrados.',()=>{S.manual=old;touch()})});
+$('simon').addEventListener('click',()=>{const s=new Set;while(s.size<1807)s.add(String(Math.floor(Math.random()*1e5)).padStart(5,'0'));const a=[...s],mine=S.tickets[0]?.num;if(mine&&!s.has(mine))a[1806]=mine;
+  sim={p1:a[0],p2:a[1],p3:a[2],p4:a.slice(3,5),p5:a.slice(5,13),pedrea:a.slice(13)};$('qr').hidden=true;render();$('numeros').scrollIntoView()});
+$('simoff').addEventListener('click',()=>{sim=null;$('qr').hidden=true;render()});
+
+const dump=()=>JSON.stringify({app:KEY,v:1,tickets:S.tickets,manual:S.manual});
+const done=t=>{S.backup=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long'});S.dirty=false;save();render();msg($('xm'),t)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
+$('xcp').addEventListener('click',async()=>{const t=dump();if(await copy(t))done('Copiado. Pégalo en una nota o en un mensaje.');else{$('xol').hidden=false;$('x-out').value=t;$('x-out').select();msg($('xm'),'Selecciona el texto y cópialo a mano.')}});
+let dl=null;if(!window.claude){dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)}};$('xdl').hidden=false}window.claude?.use?.('downloads').then(d=>{dl=d;$('xdl').hidden=!d}).catch(()=>{});
+$('xdl').addEventListener('click',async()=>{try{await dl.save({filename:'loteria-navidad-2026.json',data:dump()});done('Archivo guardado.')}catch{msg($('xm'),'No se ha guardado el archivo. Puedes copiar el texto.')}});
+$('i-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('i-txt').value=await f.text();msg($('im'),'Archivo leído. Elige si lo añades o sustituyes.')}});
+const imp=rep=>{let o;try{o=read($('i-txt').value.trim())}catch{return msg($('im'),'Esto no es una copia válida. Pega el texto completo que exportaste.')}
+  if(!o.tickets.length&&rep)return msg($('im'),'La copia no tiene números, no he cambiado nada.');
+  const old=JSON.stringify(S),sig=t=>[t.num,t.amt,t.who,t.note].join('|');let add=o.tickets;
+  if(rep)S={...S,tickets:o.tickets,manual:o.manual};
+  else{const ids=new Set(S.tickets.map(t=>t.id)),sg=new Set(S.tickets.map(sig));add=o.tickets.filter(t=>!ids.has(t.id)&&!sg.has(sig(t)));S.tickets=[...S.tickets,...add];const m=S.manual,b=o.manual,u=(x,y,n)=>[...new Set([...x,...y])].slice(0,n);S.manual={p1:m.p1||b.p1,p2:m.p2||b.p2,p3:m.p3||b.p3,p4:u(m.p4,b.p4,2),p5:u(m.p5,b.p5,8),pedrea:u(m.pedrea,b.pedrea,PED)}}
+  $('i-txt').value='';$('i-file').value='';reset();touch();msg($('im'),plural(add.length,'número importado','números importados')+(rep?'.':'. Los repetidos no se duplican.'));toast('Importación hecha.',()=>{S=read(old);save();render()})};
+$('imrg').addEventListener('click',()=>imp(false));$('irep').addEventListener('click',()=>imp(true));
+$('cpsum').addEventListener('click',async()=>{const t='Lotería de Navidad 2026'+(sim?' (SIMULACIÓN)':'')+'\n'+view().map(x=>`${x.num} · ${eur(x.amt)}${x.who?' · '+x.who:''}${x.note?' · '+x.note:''}${some?' · '+status(x.c):''}`).join('\n');
+  if(await copy(t))toast('Resumen copiado.');else{$('xol').hidden=false;$('x-out').value=t;$('x-out').scrollIntoView({block:'center'});$('x-out').select();msg($('xm'),'Selecciona el resumen y cópialo a mano.')}});
+addEventListener('storage',e=>{if(e.key===KEY){load();render()}});
+addEventListener('claude:export',e=>e.detail.setRows('#list',S.tickets.map(t=>{const c=calc(t.num,t.amt,R,set);return{'Número':t.num,'Importe':eur(t.amt),'Persona':t.who,'Notas':t.note,'Resultado':status(c)}})));
+/* resultados en directo: listado por serie (10 décimos) y resumen de premios mayores; el navegador los bloquea si la página se abre en claude.ai */
+const API='https://api-loteria.pabloclementeperez.com/output/LoteriaNavidad';let stamp=0,live=false;
+const get=async f=>{const r=await fetch(API+f+'.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+function fromApi(sm,ls){
+  const p=i=>{const v=sm['numero'+i];return v===undefined||v===null||v===''||+v<0?'':num(v)||''},c=clean({p1:p(1),p2:p(2),p3:p(3),p4:[p(4),p(5)],p5:[6,7,8,9,10,11,12,13].map(p)}),no=new Set,maj=new Set([c.p1,c.p2,c.p3,...c.p4,...c.p5]);
+  c.pedrea=Object.keys(ls).filter(k=>/^\d{1,5}$/.test(k)).map(k=>[num(k),+ls[k]/10]).filter(([n,v])=>!maj.has(n)&&Math.abs(v-calc(n,20,c,no).g-100)<.01).map(x=>x[0]).slice(0,PED);return c}
+window.lotApi=fromApi;
+async function pullLive(){try{
+  const st=await get('CurrentStatus');if(st.year!==2026)return false;live=true;if(!(st.status>=1))return true;
+  const sm=await get('Resumen');if(+sm.year!==2026)return true;if(sm.timestamp===stamp)return true;
+  const ls=await get('');if(+ls.year!==2026)return true;
+  shared=fromApi(sm,ls);stamp=sm.timestamp;const ok=shared.p1&&shared.p2&&shared.p3&&shared.p4.length===2&&shared.p5.length===8&&shared.pedrea.length===PED;
+  meta={estado:ok?'final':'parcial',fuente:'RTVE, a través de api-loteria.pabloclementeperez.com',hora:new Date(sm.timestamp*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'})};return true}catch{return live}}
+async function pull(){if(await pullLive()){render();return}try{const r=await fetch('resultados.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const c=clean(j);meta=j;if(j.estado==='final'&&!(c.p1&&c.p2&&c.p3&&c.p4.length===2&&c.p5.length===8&&c.pedrea.length===PED))meta={...j,estado:'parcial'};shared=c;render()}catch{}}
+load();render();pull();setInterval(()=>{if(!document.hidden)Date.now()>DRAW-36e5&&(live||meta.estado!=='final')?pull():render()},12e4);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-save]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:[...new Set([...Object.keys(t),'f-id','f-num','f-amt','f-who','f-note'])].filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
