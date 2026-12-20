@@ -92,7 +92,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}a{
 <style>.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.two>div{display:grid;gap:12px;align-content:start}@media(max-width:720px){.two{grid-template-columns:1fr}}</style>
 <section class="band" id="copia"><div class="in"><h2>Copia de seguridad</h2><p>Los números viven solo en este navegador. Si borras su memoria o cambias de móvil se pierden, así que guarda una copia fuera. <strong id="bk"></strong></p>
 <div class="two"><div><h3>Exportar</h3><p class="soft">Copia el texto y guárdalo en una nota o envíatelo por mensaje.</p><div class="row"><button class="main" id="xcp">Copiar mis datos</button><button id="xdl" hidden>Descargar archivo</button></div><label for="x-out" id="xol" hidden>Tus datos<textarea id="x-out" rows="5" readonly></textarea></label><p id="xm" role="status"></p></div>
-<div><h3>Importar</h3><label for="i-txt">Pega aquí tu copia<textarea id="i-txt" rows="4"></textarea></label><label for="i-file">O elige el archivo<input id="i-file" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="row"><button class="main" id="imrg">Añadir a lo que tengo</button><button id="irep">Sustituir todo</button></div><p id="im" role="status"></p></div></div></div></section>
+<div><h3>Importar</h3><label for="i-txt">Pega aquí tu copia<textarea id="i-txt" rows="4"></textarea></label><label for="i-file">O elige el archivo<input id="i-file" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="row"><button class="main" id="imrg">Añadir a lo que tengo</button><button id="irep">Sustituir todo</button><button id="iprev" hidden>Volver a como estaba antes de importar</button></div><p id="im" role="status"></p></div></div></div></section>
 <style>table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid #ffffff40}td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}.pr{background:var(--red);color:#fff}.pr a{color:#fff}@media(max-width:600px){table{font-size:14px}}
 #toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:440px;background:#2a0d14;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}#toast button{background:var(--gold);color:#2a0d14;border:0}</style>
 <section class="band pr"><div class="in"><h2>Qué paga cada premio</h2><table><thead><tr><th>Premio<th>Por décimo<th>Por euro</thead><tbody id="pt"></tbody></table>
@@ -135,6 +135,7 @@ let S={v:1,tickets:[],manual:blank(),dirty:false,backup:''},shared=blank(),meta=
 try{hide=sessionStorage.getItem(KEY+'-sin2025')==='1'}catch{}
 const okT=t=>{const n=num(t?.num),a=amt(t?.amt);return n&&a?{id:String(t.id||Math.random().toString(36).slice(2)).slice(0,40),num:n,amt:a,who:String(t.who||'').slice(0,60),note:String(t.note||'').slice(0,120),at:+t.at||0}:null};
 const read=raw=>{const o=JSON.parse(raw);if(!o||!Array.isArray(o.tickets))throw 0;return{v:1,tickets:o.tickets.map(okT).filter(Boolean),manual:clean(o.manual),dirty:!!o.dirty,backup:String(o.backup||'')}};
+/* leer siempre lo último guardado antes de cambiar nada: otra pestaña puede haberlo modificado */
 const load=()=>{try{const x=localStorage.getItem(KEY);if(x)S=read(x)}catch{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('warn').hidden=true}catch{$('warn').hidden=false}};
 const touch=()=>{S.dirty=true;save();render()};
@@ -185,49 +186,57 @@ const mode=()=>{const on=!!$('f-id').value;$('ft').textContent=on?'Editar númer
 $('f-id').addEventListener('change',mode);$('fc').addEventListener('click',reset);
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=num($('f-num').value),a=amt($('f-amt').value);
   if(!n||!a){msg($('fe'),!n?'Escribe un número de hasta cinco cifras.':'Escribe un importe válido, por ejemplo 20 o 2,50.');$(n?'f-amt':'f-num').focus();return}
-  const id=$('f-id').value,old=S.tickets.find(t=>t.id===id),t={id:old?id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),num:n,amt:a,who:$('f-who').value.trim(),note:$('f-note').value.trim(),at:old?old.at:Date.now()};
+  load();const id=$('f-id').value,old=S.tickets.find(t=>t.id===id),t={id:old?id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),num:n,amt:a,who:$('f-who').value.trim(),note:$('f-note').value.trim(),at:old?old.at:Date.now()};
   S.tickets=old?S.tickets.map(x=>x.id===id?t:x):[...S.tickets,t];const w=t.who;reset();$('f-who').value=old?'':w;touch();toast(old?'Cambios guardados.':n+' guardado.');if(!old)$('f-num').focus()});
 let undo=null,tm;const toast=(t,u)=>{clearTimeout(tm);$('tt').textContent=t;$('tu').hidden=!u;undo=u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?8000:2500)};
 $('tu').addEventListener('click',()=>{undo?.();undo=null;$('toast').hidden=true});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=S.tickets.find(x=>x.id===(b.dataset.e||b.dataset.d));if(!t)return;
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load();const t=S.tickets.find(x=>x.id===(b.dataset.e||b.dataset.d));if(!t)return render();
   if(b.dataset.e){$('f-id').value=t.id;$('f-num').value=t.num;$('f-amt').value=String(t.amt).replace('.',',');$('f-who').value=t.who;$('f-note').value=t.note;mode();$('f').scrollIntoView({block:'center'});$('f-num').focus({preventScroll:true})}
-  else{S.tickets=S.tickets.filter(x=>x!==t);if($('f-id').value===t.id)reset();touch();toast(t.num+' borrado.',()=>{S.tickets.push(t);touch()})}});
+  else{S.tickets=S.tickets.filter(x=>x!==t);if($('f-id').value===t.id)reset();touch();toast(t.num+' borrado.',()=>{load();if(!S.tickets.some(x=>x.id===t.id))S.tickets.push(t);touch()})}});
 ['v-q','v-who','v-sort'].forEach(i=>$(i).addEventListener('input',render));
 
 document.querySelectorAll('[data-r]').forEach(e=>e.addEventListener('change',()=>{
-  const[k,i]=e.dataset.r.split('.'),v=e.value.trim(),n=v?num(v):'',bad=t=>{e.setAttribute('aria-invalid','true');msg($('re'),t)};
+  load();results();const[k,i]=e.dataset.r.split('.'),v=e.value.trim(),n=v?num(v):'',bad=t=>{e.setAttribute('aria-invalid','true');msg($('re'),t)};
   const was=i===undefined?R[k]:R[k][i]||'',maj=[R.p1,R.p2,R.p3,...R.p4,...R.p5].filter(Boolean);
   if(n===null)return bad('Los premios son números de hasta cinco cifras.');
   if(n&&n!==was&&maj.includes(n))return bad(n+' ya está anotado en otro premio.');
   e.removeAttribute('aria-invalid');msg($('re'),'');const m=S.manual;
   if(i===undefined)m[k]=n;else m[k]=[...m[k].filter(x=>x!==was),n].filter(Boolean);
   if(n)m.pedrea=m.pedrea.filter(x=>x!==n);touch();e.value=i===undefined?R[k]:R[k][i]||''}));
-$('padd').addEventListener('click',()=>{const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set([...$('p-txt').value.matchAll(/(^|[^\d.])(\d{5})(?!\d|\.\d|,\d{1,2}(?!\d))/g)].map(m=>m[2]))].filter(x=>!maj.has(x));
+$('padd').addEventListener('click',()=>{load();results();const maj=new Set([R.p1,R.p2,R.p3,...R.p4,...R.p5]),f=[...new Set([...$('p-txt').value.matchAll(/(^|[^\d.])(\d{5})(?!\d|\.\d|,\d{1,2}(?!\d))/g)].map(m=>m[2]))].filter(x=>!maj.has(x));
   if(!f.length)return msg($('pm'),'No he encontrado números nuevos de cinco cifras en el texto.');
   const all=[...new Set([...R.pedrea,...f])];
   if(all.length>PED)return msg($('pm'),'Saldrían '+all.length.toLocaleString('es-ES',{useGrouping:'always'})+' números y la pedrea tiene 1.794. Anota antes los 13 premios mayores y pega una lista que no incluya centenas ni terminaciones.');
   const d=all.length-R.pedrea.length;S.manual.pedrea=[...new Set([...S.manual.pedrea,...f])];$('p-txt').value='';touch();msg($('pm'),plural(d,'número añadido','números añadidos')+'.')});
-$('pclr').addEventListener('click',()=>{const old=S.manual;S.manual=blank();touch();msg($('pm'),'');toast('Resultados borrados.',()=>{S.manual=old;touch()})});
+$('pclr').addEventListener('click',()=>{load();const old=S.manual;S.manual=blank();touch();msg($('pm'),'');toast('Resultados borrados.',()=>{load();S.manual=old;touch()})});
 $('simon').addEventListener('click',()=>{const s=new Set;while(s.size<1807)s.add(String(Math.floor(Math.random()*1e5)).padStart(5,'0'));const a=[...s],mine=S.tickets[0]?.num;if(mine&&!s.has(mine))a[1806]=mine;
   sim={p1:a[0],p2:a[1],p3:a[2],p4:a.slice(3,5),p5:a.slice(5,13),pedrea:a.slice(13)};$('qr').hidden=true;render();$('numeros').scrollIntoView()});
 const keep=v=>{hide=v;try{sessionStorage.setItem(KEY+'-sin2025',v?'1':'0')}catch{}};
 $('on25').addEventListener('click',()=>{keep(false);render()});
 $('simoff').addEventListener('click',()=>{if(sim)sim=null;else keep(true);$('qr').hidden=true;render()});
 
-const dump=()=>JSON.stringify({app:KEY,v:1,tickets:S.tickets,manual:S.manual});
-const done=t=>{S.backup=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long'});S.dirty=false;save();render();msg($('xm'),t)};
+const dump=()=>{load();return JSON.stringify({app:KEY,v:1,tickets:S.tickets,manual:S.manual})};
+const done=t=>{load();S.backup=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long'});S.dirty=false;save();render();msg($('xm'),t)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
 $('xcp').addEventListener('click',async()=>{const t=dump();if(await copy(t))done('Copiado. Pégalo en una nota o en un mensaje.');else{$('xol').hidden=false;$('x-out').value=t;$('x-out').select();msg($('xm'),'Selecciona el texto y cópialo a mano.')}});
 let dl=null;if(!window.claude){dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)}};$('xdl').hidden=false}window.claude?.use?.('downloads').then(d=>{dl=d;$('xdl').hidden=!d}).catch(()=>{});
 $('xdl').addEventListener('click',async()=>{try{await dl.save({filename:'loteria-navidad-2026.json',data:dump()});done('Archivo guardado.')}catch{msg($('xm'),'No se ha guardado el archivo. Puedes copiar el texto.')}});
 $('i-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('i-txt').value=await f.text();msg($('im'),'Archivo leído. Elige si lo añades o sustituyes.')}});
+const PREV=KEY+'-antes',prevBtn=()=>{try{$('iprev').hidden=!localStorage.getItem(PREV)}catch{}};
+const calm=()=>{$('irep').textContent='Sustituir todo';delete $('irep').dataset.ok};
 const imp=rep=>{let o;try{o=read($('i-txt').value.trim())}catch{return msg($('im'),'Esto no es una copia válida. Pega el texto completo que exportaste.')}
   if(!o.tickets.length&&rep)return msg($('im'),'La copia no tiene números, no he cambiado nada.');
-  const old=JSON.stringify(S),sig=t=>[t.num,t.amt,t.who,t.note].join('|');let add=o.tickets;
+  load();const n0=S.tickets.length;
+  if(rep&&n0&&!$('irep').dataset.ok){$('irep').dataset.ok='1';$('irep').textContent='Sí, borrar los míos y sustituir';return msg($('im'),'Se '+(n0===1?'borrará tu número guardado':'borrarán tus '+n0+' números guardados')+'. Pulsa otra vez para confirmar.')}
+  calm();const old=JSON.stringify(S),sig=t=>[t.num,t.amt,t.who,t.note].join('|');let add=o.tickets;
   if(rep)S={...S,tickets:o.tickets,manual:o.manual};
   else{const ids=new Set(S.tickets.map(t=>t.id)),sg=new Set(S.tickets.map(sig));add=o.tickets.filter(t=>!ids.has(t.id)&&!sg.has(sig(t)));S.tickets=[...S.tickets,...add];const m=S.manual,b=o.manual,u=(x,y,n)=>[...new Set([...x,...y])].slice(0,n);S.manual={p1:m.p1||b.p1,p2:m.p2||b.p2,p3:m.p3||b.p3,p4:u(m.p4,b.p4,2),p5:u(m.p5,b.p5,8),pedrea:u(m.pedrea,b.pedrea,PED)}}
-  $('i-txt').value='';$('i-file').value='';reset();touch();msg($('im'),plural(add.length,'número importado','números importados')+(rep?'.':'. Los repetidos no se duplican.'));toast('Importación hecha.',()=>{S=read(old);save();render()})};
-$('imrg').addEventListener('click',()=>imp(false));$('irep').addEventListener('click',()=>imp(true));
+  if(n0)try{localStorage.setItem(PREV,old)}catch{}
+  $('i-txt').value='';$('i-file').value='';$('v-q').value='';$('v-who').value='';reset();touch();prevBtn();
+  const tot=S.tickets.length,rp=o.tickets.length-add.length;
+  msg($('im'),rep?'Sustituido. Ahora tienes '+plural(tot,'número','números')+'.':plural(add.length,'número añadido','números añadidos')+(rp?' y '+plural(rp,'repetido omitido','repetidos omitidos'):'')+'. Ahora tienes '+plural(tot,'número','números')+'.')};
+$('imrg').addEventListener('click',()=>{calm();imp(false)});$('irep').addEventListener('click',()=>imp(true));$('i-txt').addEventListener('input',calm);
+$('iprev').addEventListener('click',()=>{try{const p=localStorage.getItem(PREV);if(!p)return;S=read(p);localStorage.removeItem(PREV)}catch{return}reset();touch();prevBtn();msg($('im'),'Recuperado. Ahora tienes '+plural(S.tickets.length,'número','números')+'.')});
 $('cpsum').addEventListener('click',async()=>{const t='Lotería de Navidad 2026'+(sim?' (SIMULACIÓN)':D25?' (PRUEBA con los premios de 2025)':'')+'\n'+view().map(x=>`${x.num} · ${eur(x.amt)}${x.who?' · '+x.who:''}${x.note?' · '+x.note:''}${some?' · '+status(x.c):''}`).join('\n');
   if(await copy(t))toast('Resumen copiado.');else{$('xol').hidden=false;$('x-out').value=t;$('x-out').scrollIntoView({block:'center'});$('x-out').select();msg($('xm'),'Selecciona el resumen y cópialo a mano.')}});
 addEventListener('storage',e=>{if(e.key===KEY){load();render()}});
@@ -248,8 +257,9 @@ async function pullLive(){try{
   shared=fromApi(sm,ls);stamp=sm.timestamp;const ok=shared.p1&&shared.p2&&shared.p3&&shared.p4.length===2&&shared.p5.length===8&&shared.pedrea.length===PED;
   meta={estado:ok?'final':'parcial',fuente:'RTVE, a través de api-loteria.pabloclementeperez.com',hora:new Date(sm.timestamp*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'})};return true}catch{return live}}
 async function pull(){if(await pullLive()){render();return}try{const r=await fetch('resultados.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const c=clean(j);meta=j;if(j.estado==='final'&&!(c.p1&&c.p2&&c.p3&&c.p4.length===2&&c.p5.length===8&&c.pedrea.length===PED))meta={...j,estado:'parcial'};shared=c;render()}catch{}}
-addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>DRAW-36e5)pull()});
-load();render();pull();setInterval(()=>{if(!document.hidden)Date.now()>DRAW-36e5&&(live||meta.estado!=='final')?pull():render()},12e4);
+addEventListener('visibilitychange',()=>{if(document.hidden)return;load();render();prevBtn();if(Date.now()>DRAW-36e5)pull()});
+addEventListener('pageshow',e=>{if(e.persisted){load();render();prevBtn()}});
+load();render();prevBtn();pull();setInterval(()=>{if(!document.hidden)Date.now()>DRAW-36e5&&(live||meta.estado!=='final')?pull():render()},12e4);
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-save]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:[...new Set([...Object.keys(t),'f-id','f-num','f-amt','f-who','f-note'])].filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
